@@ -1,0 +1,48 @@
+AHORRO+ · Tu bienestar, todo en un solo lugar
+==============================================
+Prototipo académico independiente de súper app de salud y bienestar.
+Productos, precios, citas, pedidos y canjes son SIMULADOS.
+Sin afiliación oficial con Farmacias del Ahorro.
+
+ABRIR
+  Doble clic en index.html (funciona sin internet, salvo fotos y tipografía).
+  Para publicarlo: lee INSTRUCTIVO_GITHUB.txt
+
+QUÉ INCLUYE
+  • Inicio con promociones (carrusel), accesos rápidos, categorías y ofertas.
+  • Tienda: 24 productos con imagen, precio, descuento, categorías, buscador
+    con sugerencias, filtros (ofertas / sin receta) y orden.
+  • Carrito y pedido a domicilio simulado: express, programado o en sucursal,
+    validación de dirección, cupones, confirmación de receta y seguimiento
+    del pedido en tiempo real.
+  • Citas médicas: 6 servicios, 5 sucursales, calendario con horarios
+    disponibles, confirmación y cancelación.
+  • Promociones y cupones: BIENVENIDA15, AHORRO10, ENVIOGRATIS.
+  • Puntos y recompensas: niveles Básico/Plus/Premium, canjes y monedero.
+  • Ahorri (chatbot): productos, precios, agregar al carrito, promociones,
+    citas (agenda dentro del chat), envíos, sucursales, puntos y privacidad.
+    NO diagnostica, NO receta y NO da dosis; en emergencias indica el 911.
+  • Perfil: datos, pedidos, citas, Centro de privacidad (permisos, descargar
+    y borrar datos – derechos ARCO) y consola de la API.
+  • Aviso de privacidad y Términos de uso.
+  • Accesibilidad: texto grande, alto contraste, navegación con teclado.
+  • API REST: 32 endpoints. Modo demo en el navegador (GitHub Pages) y
+    servidor real con Node:  node api/server.js  (ver api/README.md).
+
+CARPETAS
+  index.html                 la página
+  css/styles.css             diseño
+  js/data.js                 catálogo y datos simulados
+  js/api-core.js             lógica de la API (navegador y servidor)
+  js/api.js                  cliente REST (modo demo / servidor)
+  js/ahorri-engine.js        motor del chatbot Ahorri
+  js/app.js, js/chat.js      interfaz
+  api/server.js              servidor REST en Node.js (sin dependencias)
+  api/openapi.yaml           especificación de la API
+  assets/img/productos/      24 imágenes de productos (ilustraciones originales)
+  assets/img/fotos/          fotos reales (se llenan con DESCARGAR_FOTOS_*)
+
+CRÉDITOS
+  Fotos: Unsplash (licencia libre). Imágenes de producto: ilustraciones
+  originales del proyecto. Colores inspirados en la identidad de Farmacias
+  del Ahorro con fines académicos.

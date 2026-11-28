@@ -1,0 +1,3 @@
+Fotos reales de Unsplash (licencia libre): farmacia, consulta, teleconsulta, farmaceutico, medicamentos.
+Se descargan con DESCARGAR_FOTOS_WINDOWS.bat o DESCARGAR_FOTOS_MAC.command.
+Si la carpeta está vacía, la página carga las fotos desde internet.

@@ -1,0 +1,34 @@
+=====================================================
+  CÓMO SUBIR AHORRO+ A GITHUB PAGES
+=====================================================
+
+PASO 0 — (Opcional) Guardar las fotos dentro de la carpeta
+  Doble clic en DESCARGAR_FOTOS_WINDOWS.bat (Mac: DESCARGAR_FOTOS_MAC.command).
+  Si no lo haces, las fotos se cargan desde internet igual.
+
+PASO 1 — Crea un repositorio NUEVO y PÚBLICO
+  github.com → botón "+" → New repository → nombre: ahorro-plus
+  Marca "Public" → Create repository.
+  (Con cuenta gratis, GitHub Pages solo funciona en repositorios públicos.)
+
+PASO 2 — Sube los archivos
+  En el repositorio vacío da clic en "uploading an existing file".
+  Abre la carpeta del sitio en tu computadora (donde ves index.html, css, js,
+  assets, api), selecciona TODO (clic en el primero, Shift + clic en el último)
+  y arrástralo al cuadro de GitHub.
+  Revisa que las rutas se vean cortas: index.html, css/styles.css, js/app.js…
+  (si empiezan con el nombre de una carpeta, recarga con F5 y vuelve a intentarlo
+  entrando una carpeta más adentro).
+
+PASO 3 — Commit changes (botón verde al final).
+
+PASO 4 — Activa Pages
+  Settings → Pages → Branch: main · / (root) → Save.
+
+PASO 5 — Abre tu página (espera 1–3 minutos)
+  https://TU-USUARIO.github.io/ahorro-plus/
+  Ejemplo con tu cuenta: https://fgonzalez2732.github.io/ahorro-plus/
+
+En GitHub Pages la API funciona en "modo demo" (dentro del navegador).
+Para mostrar el servidor REST real en clase: instala Node.js, abre una terminal
+en la carpeta y ejecuta:  node api/server.js  → http://localhost:3000/?api=server

@@ -1,0 +1,233 @@
+openapi: 3.0.3
+info:
+  title: Ahorro+ API (prototipo académico)
+  version: 1.0.0
+  description: API REST simulada de Ahorro+. Misma lógica en modo demo (navegador) y en api/server.js.
+servers:
+  - url: http://localhost:3000
+paths:
+  /api/health:
+    get:
+      summary: "Estado de la API"
+      responses:
+        "200": {description: OK}
+  /api/docs:
+    get:
+      summary: "Lista de endpoints"
+      responses:
+        "200": {description: OK}
+  /api/categories:
+    get:
+      summary: "Categorías del catálogo"
+      responses:
+        "200": {description: OK}
+  /api/products:
+    get:
+      summary: "Productos (q, category, sort, offers, rx)"
+      responses:
+        "200": {description: OK}
+  /api/products/{id}:
+    get:
+      summary: "Detalle de producto"
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: string}
+      responses:
+        "200": {description: OK}
+  /api/promotions:
+    get:
+      summary: "Promociones y cupones"
+      responses:
+        "200": {description: OK}
+  /api/coupons/validate:
+    post:
+      summary: "Validar cupón {code}"
+      requestBody:
+        content:
+          application/json:
+            schema: {type: object}
+      responses:
+        "200": {description: OK}
+  /api/cart:
+    get:
+      summary: "Ver carrito"
+      responses:
+        "200": {description: OK}
+    delete:
+      summary: "Vaciar carrito"
+      responses:
+        "200": {description: OK}
+  /api/cart/items:
+    post:
+      summary: "Agregar al carrito {productId, qty}"
+      requestBody:
+        content:
+          application/json:
+            schema: {type: object}
+      responses:
+        "200": {description: OK}
+  /api/cart/items/{id}:
+    patch:
+      summary: "Cambiar cantidad {qty}"
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: string}
+      requestBody:
+        content:
+          application/json:
+            schema: {type: object}
+      responses:
+        "200": {description: OK}
+    delete:
+      summary: "Quitar del carrito"
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: string}
+      responses:
+        "200": {description: OK}
+  /api/delivery-options:
+    get:
+      summary: "Opciones de entrega y pago"
+      responses:
+        "200": {description: OK}
+  /api/checkout/quote:
+    post:
+      summary: "Cotizar total {deliveryId, coupon}"
+      requestBody:
+        content:
+          application/json:
+            schema: {type: object}
+      responses:
+        "200": {description: OK}
+  /api/orders:
+    post:
+      summary: "Crear pedido simulado"
+      requestBody:
+        content:
+          application/json:
+            schema: {type: object}
+      responses:
+        "200": {description: OK}
+    get:
+      summary: "Mis pedidos"
+      responses:
+        "200": {description: OK}
+  /api/orders/{id}:
+    get:
+      summary: "Seguimiento de pedido"
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: string}
+      responses:
+        "200": {description: OK}
+  /api/services:
+    get:
+      summary: "Servicios de salud"
+      responses:
+        "200": {description: OK}
+  /api/branches:
+    get:
+      summary: "Sucursales"
+      responses:
+        "200": {description: OK}
+  /api/appointments/slots:
+    get:
+      summary: "Horarios (serviceId, branchId, date)"
+      responses:
+        "200": {description: OK}
+  /api/appointments:
+    get:
+      summary: "Mis citas"
+      responses:
+        "200": {description: OK}
+    post:
+      summary: "Agendar cita"
+      requestBody:
+        content:
+          application/json:
+            schema: {type: object}
+      responses:
+        "200": {description: OK}
+  /api/appointments/{id}:
+    delete:
+      summary: "Cancelar cita"
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: string}
+      responses:
+        "200": {description: OK}
+  /api/rewards:
+    get:
+      summary: "Puntos, nivel y recompensas"
+      responses:
+        "200": {description: OK}
+  /api/rewards/{id}/redeem:
+    post:
+      summary: "Canjear recompensa"
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: string}
+      requestBody:
+        content:
+          application/json:
+            schema: {type: object}
+      responses:
+        "200": {description: OK}
+  /api/profile:
+    get:
+      summary: "Perfil"
+      responses:
+        "200": {description: OK}
+    put:
+      summary: "Actualizar perfil"
+      requestBody:
+        content:
+          application/json:
+            schema: {type: object}
+      responses:
+        "200": {description: OK}
+  /api/privacy:
+    get:
+      summary: "Permisos y resumen de datos"
+      responses:
+        "200": {description: OK}
+  /api/privacy/consents:
+    put:
+      summary: "Actualizar permisos"
+      requestBody:
+        content:
+          application/json:
+            schema: {type: object}
+      responses:
+        "200": {description: OK}
+  /api/privacy/export:
+    get:
+      summary: "Descargar mis datos (JSON)"
+      responses:
+        "200": {description: OK}
+  /api/privacy/data:
+    delete:
+      summary: "Borrar todos mis datos"
+      responses:
+        "200": {description: OK}
+  /api/chat:
+    post:
+      summary: "Ahorri: chatbot {message}"
+      requestBody:
+        content:
+          application/json:
+            schema: {type: object}
+      responses:
+        "200": {description: OK}

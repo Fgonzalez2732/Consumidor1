@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahorro+ · Tu bienestar, todo en un solo lugar</title>
+<meta name="description" content="Ahorro+: prototipo académico de súper app de salud y bienestar. Productos, citas, promociones y recompensas en un solo lugar.">
+<meta name="theme-color" content="#003B71">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<script>
+  // Fotos: primero copia local (assets/img/fotos); si no existe, Unsplash; si tampoco, se oculta.
+  window.imgFallback = function (img) {
+    var r = img.getAttribute('data-remote');
+    if (r && img.src.indexOf('unsplash') === -1) img.src = r; else img.classList.add('img-missing');
+  };
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<!-- Aviso de prototipo -->
+<div class="proto-bar" role="note">
+  <span>🧪 <b>Prototipo académico independiente.</b> <span class="long">Productos, precios, citas y operaciones son simulados. Sin afiliación oficial con Farmacias del Ahorro.</span><span class="short">Operaciones simuladas.</span></span>
+  <a href="#aviso">Aviso de privacidad</a>
+</div>
+
+<!-- Encabezado -->
+<header class="header" id="header">
+  <div class="wrap header-row">
+    <button class="icon-btn burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
+    <a href="#inicio" class="logo" aria-label="Ahorro+ inicio">
+      <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#D51E37"/><rect x="16.5" y="8" width="7" height="24" rx="2" fill="#fff"/><rect x="8" y="16.5" width="24" height="7" rx="2" fill="#fff"/></svg></span>
+      <span class="logo-txt">Ahorro<b>+</b></span>
+    </a>
+    <form class="search" id="searchForm" role="search">
+      <label for="searchInput" class="sr-only">Buscar productos</label>
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="searchInput" type="search" placeholder="Busca medicamentos, vitaminas, cuidado personal…" autocomplete="off">
+      <div class="suggest" id="suggest" role="listbox"></div>
+      <button type="submit" class="btn btn-red btn-sm">Buscar</button>
+    </form>
+    <div class="header-actions">
+      <a href="#recompensas" class="pts-pill" title="Mis puntos"><span aria-hidden="true">⭐</span> <b id="hdrPoints">0</b> <span class="hide-sm">pts</span></a>
+      <a href="#perfil" class="icon-btn" aria-label="Mi perfil"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
+      <button class="icon-btn cart-btn" id="cartBtn" aria-label="Abrir carrito">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.5L21 8H6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20.5" r="1.4" fill="currentColor"/><circle cx="17" cy="20.5" r="1.4" fill="currentColor"/></svg>
+        <span class="badge-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+  <nav class="nav" id="nav" aria-label="Principal">
+    <div class="wrap nav-row">
+      <a href="#inicio" data-nav="inicio">Inicio</a>
+      <a href="#tienda" data-nav="tienda">Tienda</a>
+      <a href="#citas" data-nav="citas">Citas médicas</a>
+      <a href="#promociones" data-nav="promociones">Promociones</a>
+      <a href="#recompensas" data-nav="recompensas">Recompensas</a>
+      <a href="#perfil" data-nav="perfil">Mi perfil</a>
+      <div class="a11y" role="group" aria-label="Accesibilidad">
+        <button id="a11yText" aria-pressed="false" title="Texto grande">A<sup>+</sup></button>
+        <button id="a11yContrast" aria-pressed="false" title="Alto contraste">◐</button>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- ================= INICIO ================= -->
+<section class="view" data-view="inicio" aria-label="Inicio">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="chip-label">✨ Nueva súper app de salud y bienestar</p>
+        <h1>Tu bienestar,<br><span>todo en un solo lugar.</span></h1>
+        <p class="hero-sub">Compra medicamentos y productos de cuidado personal, agenda tu consulta, recibe en tu casa en 60 minutos y gana puntos en cada compra.</p>
+        <div class="hero-cta">
+          <a href="#tienda" class="btn btn-red btn-lg">Comprar ahora</a>
+          <a href="#citas" class="btn btn-ghost btn-lg">Agendar cita</a>
+        </div>
+        <ul class="hero-trust">
+          <li><span>🛵</span><div><b>Entrega en 60 min</b><small>Express a domicilio</small></div></li>
+          <li><span>🩺</span><div><b>Consulta desde $55</b><small>Presencial o en línea</small></div></li>
+          <li><span>⭐</span><div><b>Puntos en cada compra</b><small>Canjéalos por descuentos</small></div></li>
+        </ul>
+      </div>
+      <div class="hero-media">
+        <div class="hero-photo">
+          <img src="assets/img/fotos/farmacia.jpg" data-remote="https://images.unsplash.com/photo-1642055514517-7b52288890ec?auto=format&fit=crop&w=1400&q=78" alt="Anaqueles de una farmacia con productos" onerror="imgFallback(this)">
+        </div>
+        <div class="float-card fc1"><span>🛵</span><div><b>Tu pedido va en camino</b><small>Llega en 18 min</small></div></div>
+        <div class="float-card fc2"><span>📅</span><div><b>Cita confirmada</b><small>Mañana · 10:30</small></div></div>
+        <div class="float-card fc3"><span>⭐</span><div><b>+23 puntos</b><small>Por tu compra</small></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="quick" id="quickActions">
+      <a href="#tienda" class="q"><span>💊</span><b>Comprar</b><small>Más de 20 productos</small></a>
+      <a href="#citas" class="q"><span>📅</span><b>Agendar cita</b><small>Consulta y servicios</small></a>
+      <a href="#citas/teleconsulta" class="q"><span>💻</span><b>Teleconsulta</b><small>Desde tu celular</small></a>
+      <a href="#promociones" class="q"><span>🏷️</span><b>Promociones</b><small>Cupones y ofertas</small></a>
+      <a href="#recompensas" class="q"><span>⭐</span><b>Mis puntos</b><small>Canjea recompensas</small></a>
+      <button class="q" data-open-chat><span>🤖</span><b>Habla con Ahorri</b><small>Asistente virtual</small></button>
+    </div>
+
+    <section class="block" aria-labelledby="promoTitle">
+      <div class="block-head"><h2 id="promoTitle">Promociones de la semana</h2><a href="#promociones" class="link">Ver todas →</a></div>
+      <div class="carousel" id="promoCarousel" aria-roledescription="carrusel">
+        <div class="car-track" id="promoTrack"></div>
+        <button class="car-btn prev" id="promoPrev" aria-label="Promoción anterior">‹</button>
+        <button class="car-btn next" id="promoNext" aria-label="Siguiente promoción">›</button>
+        <div class="car-dots" id="promoDots"></div>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="catTitle">
+      <div class="block-head"><h2 id="catTitle">Compra por categoría</h2></div>
+      <div class="cats" id="homeCats"></div>
+    </section>
+
+    <section class="block" aria-labelledby="featTitle">
+      <div class="block-head"><h2 id="featTitle">Ofertas destacadas</h2><a href="#tienda/ofertas" class="link">Ver ofertas →</a></div>
+      <div class="grid" id="homeFeatured"></div>
+    </section>
+  </div>
+
+  <section class="services-band">
+    <div class="wrap sb-grid">
+      <div class="sb-photo">
+        <img src="assets/img/fotos/consulta.jpg" data-remote="https://images.unsplash.com/photo-1758691461935-202e2ef6b69f?auto=format&fit=crop&w=1200&q=78" alt="Médico conversando con una paciente en consultorio" loading="lazy" onerror="imgFallback(this)">
+      </div>
+      <div>
+        <p class="chip-label light">🩺 Servicios de salud</p>
+        <h2>Tu consulta, sin filas.</h2>
+        <p class="lead">Agenda en segundos en tu sucursal favorita o por videollamada. Ves los horarios disponibles en tiempo real.</p>
+        <div class="svc-list" id="homeServices"></div>
+        <a href="#citas" class="btn btn-white btn-lg">Agendar cita</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="block" aria-labelledby="howTitle">
+      <div class="block-head"><h2 id="howTitle">Así de fácil es pedir a domicilio</h2></div>
+      <ol class="how">
+        <li><span>1</span><b>Elige tus productos</b><p>Busca, filtra y agrega al carrito. Ahorri te ayuda si no encuentras algo.</p></li>
+        <li><span>2</span><b>Escoge cómo recibirlo</b><p>Express en 60 min, programado hoy o recoge en sucursal.</p></li>
+        <li><span>3</span><b>Sigue tu pedido</b><p>Ve el estado en tiempo real y gana puntos al recibirlo.</p></li>
+      </ol>
+    </section>
+
+    <section class="rewards-band">
+      <div>
+        <p class="chip-label">⭐ Ahorro+ Recompensas</p>
+        <h2>Cada compra te acerca a tu siguiente beneficio.</h2>
+        <p>1 punto por cada $10 · 20 puntos por cada cita · niveles Básico, Plus y Premium.</p>
+        <a href="#recompensas" class="btn btn-red">Ver mis recompensas</a>
+      </div>
+      <div class="rb-card"><small>Tu saldo</small><b id="homePoints">0</b><span>puntos</span><div class="rb-bar"><i id="homeTierBar"></i></div><small id="homeTierTxt"></small></div>
+    </section>
+
+    <section class="ahorri-band">
+      <div class="ab-avatar" aria-hidden="true">🤖</div>
+      <div>
+        <h2>¿Dudas? Pregúntale a Ahorri.</h2>
+        <p>Busca productos, compara precios, agenda citas y consulta tus puntos conversando. <small>Ahorri no da diagnósticos ni recetas.</small></p>
+      </div>
+      <button class="btn btn-red btn-lg" data-open-chat data-prompt="¿Qué promociones hay?">Probar Ahorri</button>
+    </section>
+  </div>
+</section>
+
+<!-- ================= TIENDA ================= -->
+<section class="view" data-view="tienda" aria-label="Tienda" hidden>
+  <div class="page-head"><div class="wrap"><nav class="crumbs" aria-label="Ruta"><a href="#inicio">Inicio</a> › <span id="crumbCat">Tienda</span></nav><h1 id="shopTitle">Tienda</h1><p id="shopDesc">Todo para tu salud y bienestar.</p></div></div>
+  <div class="wrap shop-layout">
+    <aside class="filters" aria-label="Filtros">
+      <h2 class="f-title">Categorías</h2>
+      <div class="f-cats" id="fCats"></div>
+      <h2 class="f-title">Filtros</h2>
+      <label class="check"><input type="checkbox" id="fOffers"> Solo ofertas</label>
+      <label class="check"><input type="checkbox" id="fNoRx"> Sin receta médica</label>
+    </aside>
+    <div>
+      <div class="shop-bar">
+        <p id="shopCount" aria-live="polite"></p>
+        <label class="sort"><span>Ordenar</span>
+          <select id="shopSort"><option value="">Relevancia</option><option value="price_asc">Precio: menor a mayor</option><option value="price_desc">Precio: mayor a menor</option><option value="discount">Mayor descuento</option><option value="name">Nombre A–Z</option></select>
+        </label>
+      </div>
+      <div class="cat-pills" id="catPills"></div>
+      <div class="grid" id="shopGrid" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CITAS ================= -->
+<section class="view" data-view="citas" aria-label="Citas médicas" hidden>
+  <div class="page-head"><div class="wrap"><nav class="crumbs"><a href="#inicio">Inicio</a> › Citas</nav><h1>Agenda tu cita</h1><p>Consulta médica, teleconsulta, nutrición y servicios rápidos. Elige y confirma en 4 pasos.</p></div></div>
+  <div class="wrap appt-layout">
+    <div class="card appt-card">
+      <ol class="stepper" id="apptStepper" aria-label="Pasos">
+        <li class="on">Servicio</li><li>Sucursal</li><li>Fecha y hora</li><li>Datos</li>
+      </ol>
+      <div id="apptStep"></div>
+    </div>
+    <aside class="appt-side">
+      <div class="side-photo"><img src="assets/img/fotos/teleconsulta.jpg" data-remote="https://images.unsplash.com/photo-1758691463620-188ca7c1a04f?auto=format&fit=crop&w=900&q=78" alt="Médico en teleconsulta por computadora" loading="lazy" onerror="imgFallback(this)"></div>
+      <div class="card"><h2 class="h3">Mis próximas citas</h2><div id="apptUpcoming"></div></div>
+      <div class="card note"><b>Importante</b><p>Las citas de este prototipo son simuladas. En caso de emergencia llama al <b>911</b>.</p></div>
+    </aside>
+  </div>
+</section>
+
+<!-- ================= PROMOCIONES ================= -->
+<section class="view" data-view="promociones" aria-label="Promociones" hidden>
+  <div class="page-head red"><div class="wrap"><nav class="crumbs"><a href="#inicio">Inicio</a> › Promociones</nav><h1>Promociones y cupones</h1><p>Ahorra más en tus productos de salud y bienestar.</p></div></div>
+  <div class="wrap">
+    <div class="promo-grid" id="promoGrid"></div>
+    <section class="block"><div class="block-head"><h2>Cupones disponibles</h2></div><div class="coupons" id="couponList"></div></section>
+    <section class="block"><div class="block-head"><h2>Productos con descuento</h2></div><div class="grid" id="offerGrid"></div></section>
+  </div>
+</section>
+
+<!-- ================= RECOMPENSAS ================= -->
+<section class="view" data-view="recompensas" aria-label="Recompensas" hidden>
+  <div class="page-head"><div class="wrap"><nav class="crumbs"><a href="#inicio">Inicio</a> › Recompensas</nav><h1>Ahorro+ Recompensas</h1><p>Gana puntos y canjéalos por beneficios.</p></div></div>
+  <div class="wrap">
+    <div class="rw-top">
+      <div class="card balance">
+        <small>Puntos disponibles</small><b id="rwPoints">0</b>
+        <p>Nivel <strong id="rwTier">Básico</strong> · <span id="rwPerk"></span></p>
+        <div class="tier-bar"><i id="rwBar"></i></div>
+        <p class="fine" id="rwNext"></p>
+      </div>
+      <div class="card earn">
+        <h2 class="h3">¿Cómo gano puntos?</h2>
+        <ul><li>🛒 <b>1 punto</b> por cada $10 de compra</li><li>📅 <b>20 puntos</b> por cada cita agendada</li><li>🎁 <b>200 puntos</b> de bienvenida</li><li>🏅 Más puntos al subir de nivel</li></ul>
+      </div>
+    </div>
+    <section class="block"><div class="block-head"><h2>Canjea tus puntos</h2></div><div class="rewards" id="rwList"></div></section>
+    <section class="block two">
+      <div class="card"><h2 class="h3">Mi monedero</h2><div id="rwWallet"></div></div>
+      <div class="card"><h2 class="h3">Historial</h2><div id="rwHistory"></div></div>
+    </section>
+  </div>
+</section>
+
+<!-- ================= PERFIL ================= -->
+<section class="view" data-view="perfil" aria-label="Mi perfil" hidden>
+  <div class="page-head"><div class="wrap"><nav class="crumbs"><a href="#inicio">Inicio</a> › Mi perfil</nav><h1 id="profileHello">Mi perfil</h1><p>Tus datos, pedidos, citas y privacidad.</p></div></div>
+  <div class="wrap profile-layout">
+    <nav class="tabs" role="tablist" aria-label="Secciones del perfil">
+      <a href="#perfil/datos" role="tab" data-tab="datos">👤 Mis datos</a>
+      <a href="#perfil/pedidos" role="tab" data-tab="pedidos">📦 Mis pedidos</a>
+      <a href="#perfil/citas" role="tab" data-tab="citas">📅 Mis citas</a>
+      <a href="#perfil/privacidad" role="tab" data-tab="privacidad">🔒 Centro de privacidad</a>
+      <a href="#perfil/api" role="tab" data-tab="api">🔌 API</a>
+    </nav>
+    <div class="card tab-panel" id="tabPanel" role="tabpanel"></div>
+  </div>
+</section>
+
+<!-- ================= AVISO DE PRIVACIDAD ================= -->
+<section class="view legal" data-view="aviso" aria-label="Aviso de privacidad" hidden>
+  <div class="page-head"><div class="wrap"><h1>Aviso de privacidad (prototipo)</h1><p>Última actualización: noviembre de 2026</p></div></div>
+  <article class="wrap legal-body card">
+    <p class="callout">Este es un <b>aviso de privacidad de ejemplo</b> para un prototipo académico. Ahorro+ no es un servicio real y no recopila datos en servidores: en el modo demo todo se guarda únicamente en tu navegador.</p>
+    <h2>1. Responsable</h2><p>Ahorro+ es un proyecto académico independiente de la materia Consumidor Digital (EBC). No tiene relación oficial con Farmacias del Ahorro.</p>
+    <h2>2. Datos que se tratarían</h2><ul><li><b>Identificación y contacto:</b> nombre, correo y teléfono.</li><li><b>Entrega:</b> dirección y código postal.</li><li><b>Uso del servicio:</b> pedidos, citas, puntos y preferencias.</li><li><b>Datos de salud:</b> el motivo de consulta es opcional; en un servicio real se trataría como dato personal sensible y requeriría consentimiento expreso.</li></ul>
+    <p>No se solicitan ni guardan datos de tarjetas bancarias.</p>
+    <h2>3. Finalidades</h2><p><b>Primarias:</b> procesar pedidos, agendar citas y administrar el programa de puntos. <b>Secundarias (opcionales):</b> promociones personalizadas, recordatorios y análisis de uso. Puedes desactivarlas en el Centro de privacidad.</p>
+    <h2>4. Inteligencia artificial</h2><p>Ahorri es un asistente automatizado basado en reglas. No emite diagnósticos ni prescribe medicamentos, y siempre recomienda acudir con un profesional de la salud. Las recomendaciones de productos solo se personalizan si lo autorizas.</p>
+    <h2>5. Derechos ARCO</h2><p>Puedes <b>Acceder</b>, <b>Rectificar</b>, <b>Cancelar</b> u <b>Oponerte</b> al uso de tus datos. En este prototipo puedes ejercerlos desde <a href="#perfil/privacidad">Mi perfil → Centro de privacidad</a>: ver, editar, descargar y borrar tus datos.</p>
+    <h2>6. Transferencias</h2><p>Este prototipo no transfiere datos a terceros.</p>
+    <h2>7. Cambios</h2><p>Cualquier cambio a este aviso se publicaría en esta página.</p>
+  </article>
+</section>
+
+<!-- ================= TÉRMINOS ================= -->
+<section class="view legal" data-view="terminos" aria-label="Términos de uso" hidden>
+  <div class="page-head"><div class="wrap"><h1>Términos de uso (prototipo)</h1><p>Última actualización: noviembre de 2026</p></div></div>
+  <article class="wrap legal-body card">
+    <p class="callout">Ahorro+ es un <b>prototipo académico</b>. Ninguna compra, envío, cobro, cita o canje es real.</p>
+    <h2>1. Naturaleza del sitio</h2><p>Sitio de demostración con fines educativos. Productos, precios, existencias, sucursales, servicios y horarios son simulados.</p>
+    <h2>2. Información de salud</h2><p>El contenido es informativo y no sustituye la consulta con un profesional de la salud. Los medicamentos marcados con <b>RECETA</b> requieren receta médica. Ante una emergencia llama al <b>911</b>.</p>
+    <h2>3. Asistente Ahorri</h2><p>Ahorri responde con reglas predefinidas. Puede equivocarse y no da diagnósticos, recetas ni dosis.</p>
+    <h2>4. Promociones y puntos</h2><p>Los cupones y puntos solo funcionan dentro del prototipo y no tienen valor monetario.</p>
+    <h2>5. Marcas e imágenes</h2><p>Las imágenes de producto son ilustraciones originales del proyecto. Las fotografías provienen de Unsplash bajo su licencia libre. Los colores se inspiran en la identidad de Farmacias del Ahorro con fines académicos; no existe afiliación oficial.</p>
+    <h2>6. Accesibilidad</h2><p>El sitio busca cumplir buenas prácticas de accesibilidad: navegación con teclado, textos alternativos, contraste y opción de texto grande.</p>
+  </article>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap foot-grid">
+    <div>
+      <a href="#inicio" class="logo light"><span class="logo-mark"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#D51E37"/><rect x="16.5" y="8" width="7" height="24" rx="2" fill="#fff"/><rect x="8" y="16.5" width="24" height="7" rx="2" fill="#fff"/></svg></span><span class="logo-txt">Ahorro<b>+</b></span></a>
+      <p>Tu bienestar, todo en un solo lugar.</p>
+      <p class="fine">Prototipo académico · Consumidor Digital · Escuela Bancaria y Comercial · 2026.</p>
+    </div>
+    <div><h2 class="foot-h">Comprar</h2><a href="#tienda">Tienda</a><a href="#promociones">Promociones</a><a href="#recompensas">Recompensas</a></div>
+    <div><h2 class="foot-h">Servicios</h2><a href="#citas">Citas médicas</a><a href="#citas/teleconsulta">Teleconsulta</a><button class="linklike" data-open-chat>Ahorri</button></div>
+    <div><h2 class="foot-h">Legal</h2><a href="#aviso">Aviso de privacidad</a><a href="#terminos">Términos de uso</a><a href="#perfil/privacidad">Centro de privacidad</a></div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>Emergencias: <b>911</b> · Línea de la Vida: <b>800 911 2000</b></span>
+    <span class="api-status" id="apiStatus" title="Estado de la API">API: —</span>
+  </div>
+</footer>
+
+<!-- ================= CARRITO ================= -->
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="cart" aria-label="Carrito" aria-hidden="true" tabindex="-1">
+  <div class="drawer-head"><h2>Tu carrito</h2><button class="icon-btn" data-close aria-label="Cerrar carrito">✕</button></div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot" id="cartFoot"></div>
+</aside>
+
+<!-- ================= MODALES ================= -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+  <div class="modal-box" id="modalBox" tabindex="-1"></div>
+</div>
+
+<!-- ================= AHORRI ================= -->
+<button class="chat-fab" id="chatFab" aria-label="Abrir chat con Ahorri"><span aria-hidden="true">🤖</span><i class="fab-dot"></i></button>
+<aside class="chat" id="chat" aria-label="Chat con Ahorri" aria-hidden="true">
+  <div class="chat-head">
+    <div class="chat-av" aria-hidden="true">🤖</div>
+    <div><b>Ahorri</b><small><i class="online"></i> Asistente virtual · no da diagnósticos</small></div>
+    <button class="icon-btn" id="chatReset" aria-label="Nueva conversación" title="Nueva conversación">↺</button>
+    <button class="icon-btn" id="chatClose" aria-label="Cerrar chat">✕</button>
+  </div>
+  <div class="chat-body" id="chatBody" aria-live="polite"></div>
+  <div class="chat-chips" id="chatChips"></div>
+  <form class="chat-form" id="chatForm">
+    <label for="chatInput" class="sr-only">Escribe tu mensaje</label>
+    <input id="chatInput" placeholder="Ej.: ¿cuánto cuesta el paracetamol?" autocomplete="off" maxlength="300">
+    <button class="btn btn-red" type="submit" aria-label="Enviar">➤</button>
+  </form>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/data.js"></script>
+<script src="js/ahorri-engine.js"></script>
+<script src="js/api-core.js"></script>
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+<script src="js/chat.js"></script>
+</body>
+</html>
